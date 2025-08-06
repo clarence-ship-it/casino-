@@ -1,25 +1,18 @@
-# Use official PHP image with Apache
+# Use PHP with Apache
 FROM php:8.1-apache
 
-# Enable PHP extensions for your casino app
+# Install PHP extensions needed for MySQL
 RUN docker-php-ext-install mysqli pdo pdo_mysql
 
-# Enable Apache modules
+# Enable Apache mod_rewrite
 RUN a2enmod rewrite
-RUN a2enmod headers
 
 # Copy your application files
 COPY . /var/www/html/
 
 # Set proper permissions
-RUN chown -R www-data:www-data /var/www/html
-RUN chmod -R 755 /var/www/html
-
-# Create uploads directory with proper permissions
-RUN mkdir -p /var/www/html/uploads && chown -R www-data:www-data /var/www/html/uploads
+RUN chown -R www-data:www-data /var/www/html/
+RUN chmod -R 755 /var/www/html/
 
 # Expose port 80
 EXPOSE 80
-
-# Start Apache
-CMD ["apache2-foreground"]

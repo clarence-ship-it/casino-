@@ -1,9 +1,9 @@
 <?php
-// Database configuration
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'news_system');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// Database configuration - Production ready
+define('DB_HOST', $_ENV['DB_HOST'] ?? 'db');
+define('DB_NAME', $_ENV['DB_NAME'] ?? 'news_system');
+define('DB_USER', $_ENV['DB_USER'] ?? 'root');
+define('DB_PASS', $_ENV['DB_PASS'] ?? '');
 
 class Database {
     private $host = DB_HOST;
@@ -25,6 +25,7 @@ class Database {
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch(PDOException $exception) {
             echo "Connection error: " . $exception->getMessage();
+            error_log("Database connection failed: " . $exception->getMessage());
         }
         
         return $this->conn;
